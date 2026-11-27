@@ -4,15 +4,16 @@ const EMAIL=($("#copy")||{dataset:{}}).dataset.email||"you@example.com";
 let hist=[],hi=0,welcomed=false;
 const add=(l,cls)=>{const p=document.createElement("div");if(Array.isArray(l)){const a=document.createElement("a");a.href=l[1];a.textContent=l[0];a.target="_blank";a.rel="noopener";p.append(a)}else{p.textContent=l}if(cls)p.className=cls;out.append(p)};
 const J=o=>JSON.stringify(o,null,2).split("\n");
-const EXP=[{role:"Software Development Engineer",org:"Amazon (Cart)",period:"2025-present",highlights:["Tier-1 Cart APIs","Led fleet separation","0% order drop, 99.99% availability"]},{role:"Software Engineer",org:"Google (via Dematic)",period:"2024-2025",highlights:["Warehouse automation","99.5% uptime","7 min faster delivery"]},{role:"M.S. CS / Intern",org:"Georgia State / GNEISS.io",period:"2022-2024",highlights:["GPA 3.94","K-12 CS access research","5+ RESTful APIs"]},{role:"Java Full Stack Developer",org:"CVS Health (via Infosys)",period:"2020-2022",highlights:["Insurance processing systems","API latency 500ms to 300ms"]}];
+const EXP=[{role:"Software Development Engineer",org:"Amazon (Cart)",period:"2025-present",highlights:["Tier-1 Cart APIs","Led fleet separation","0% order drop, 99.99% availability","AI skills, agents.md and steering files for on-call triage"]},{role:"Software Engineer",org:"Google (via Dematic)",period:"2024-2025",highlights:["Warehouse automation","99.5% uptime","7 min faster delivery"]},{role:"M.S. CS / Intern",org:"Georgia State / GNEISS.io",period:"2022-2024",highlights:["GPA 3.94","K-12 CS access research","5+ RESTful APIs"]},{role:"Java Full Stack Developer",org:"CVS Health (via Infosys)",period:"2020-2022",highlights:["Insurance processing systems","API latency 500ms to 300ms"]}];
 const open=(id)=>{d.close();const t=$("#"+id);SR.openDialog(t,btn)};
 const C={
- help:()=>["Commands: help, whoami, about, experience, impact, skills, projects, contact, resume, tldr, demo, theme, clear, exit"],
+ help:()=>["Commands: help, whoami, about, experience, impact, ai, skills, projects, contact, resume, tldr, demo, theme, clear, exit"],
+ ai:()=>["AI in practice:","- agents.md: project context (tenets, rules, package knowledge)","- steering files: how an agent handles a kind of issue","- AI skills: reusable abilities, like on-call ticket triage","- spec-driven development for project tasks and code reviews","Estimated saving: ~150 min/week of repetitive on-call information gathering (~15 min x ~10 tickets)","Humans review and decide. Type demo for the migration simulator."],
  whoami:()=>["Siddhartha Renikuntla, Software Development Engineer at Amazon. I build reliable systems at scale."],
  about:()=>["2025-now  Amazon: Tier-1 Cart APIs","2024-2025 Google (via Dematic): warehouse automation","2022-2024 Georgia State M.S. CS, GNEISS.io intern","2020-2022 CVS Health (via Infosys): Java full stack"],
  experience:()=>J(EXP),
  impact:()=>["HTTP/1.1 200 OK","Content-Type: application/json",""].concat(J({availability:"99.99%",order_drop:"0%",business_supported:"$35M",api_speedup:"40% (500ms to 300ms)"})),
- skills:()=>["Languages: Java, JavaScript, TypeScript, Python, C++","Frameworks: Spring Boot, React, Angular, REST APIs","Cloud & data: AWS, Google Cloud, BigQuery, MySQL, MongoDB","AI & tooling: AI agents, spec-driven development"],
+ skills:()=>["Languages: Java, JavaScript, TypeScript, Python, C++","Frameworks: Spring Boot, React, Angular, REST APIs","Cloud & data: AWS, Google Cloud, BigQuery, MySQL, MongoDB","AI & tooling: agents.md, steering files, AI skills, spec-driven development"],
  projects:()=>["Fleet separation (Amazon)","Pallet allocation (Google)",["ProFluencers demo","https://www.youtube.com/watch?v=2XrDH9Oxl1k"],["Enterprise Search","https://enterprise-search-2fde9.web.app/home"]],
  contact:()=>["Email: "+EMAIL,["LinkedIn","https://www.linkedin.com/in/siddhartha-renikuntla"]],
  resume:()=>[["Open resume (PDF)","assets/Siddhartha_Renikuntla_Resume.pdf"]],
@@ -30,7 +31,7 @@ function run(raw){const line=raw.trim();if(!line)return;add("$ "+line,"d");hist.
  else if(C[k]&&!["sudo","curl"].includes(k))r=C[k]();
  else r=["command not found - Type help"];
  (r||[]).forEach(l=>add(l));out.scrollTop=out.scrollHeight}
-const VIS=["help","whoami","about","experience","impact","skills","projects","contact","resume","tldr","demo","theme","clear","exit"];
+const VIS=["help","whoami","about","experience","impact","ai","skills","projects","contact","resume","tldr","demo","theme","clear","exit"];
 inp.addEventListener("keydown",e=>{
  if(e.key==="`"){e.preventDefault();d.close();return}
  if(e.key==="Enter"){const v=inp.value;inp.value="";run(v)}
