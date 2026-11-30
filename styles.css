@@ -152,3 +152,9 @@ html.edit-mode [data-inferred]{outline:1px dashed var(--accent-2);outline-offset
 @media(max-width:760px){.g2{grid-template-columns:1fr}.flow{grid-template-columns:1fr}}
 .two>*,.g2>*,.flow li{min-width:0}.code{max-width:100%}
 .note{font-size:13px;color:var(--text-faint);margin:12px 0 0}
+.ab{max-width:760px}
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}.minis h3{margin:0 0 2px}.minis p{margin:4px 0 10px;color:var(--text-dim);font-size:15px}.minis p.tag{margin:0 0 6px;color:var(--text-faint)}@media(max-width:760px){.minis{grid-template-columns:1fr}}
+.minis p.tag{font-size:12px}
+.gn .u2{animation:pu2 1.8s ease-in-out infinite}.gn .dot{offset-path:path("M110 68H142");animation:od 1.6s ease-in-out infinite alternate}
+.gn .s{animation:sl 2.4s infinite}.gn .s2{animation-delay:.4s}.gn .s3{animation-delay:.8s}
+@keyframes pu2{50%{opacity:.45}}@keyframes sl{0%,55%{fill:var(--surface)}70%,90%{fill:color-mix(in srgb,var(--accent) 28%,var(--surface))}100%{fill:var(--surface)}}

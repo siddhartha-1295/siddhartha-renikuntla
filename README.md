@@ -17,7 +17,7 @@ Open http://127.0.0.1:8000. On localhost the page is in **edit mode** (placehold
 ## Before publishing
 1. Email and LinkedIn are already filled in from the resume. Double-check them in `index.html` and `js/terminal.js`.
 2. Create a **phone-free** resume PDF and save it as `assets/Siddhartha_Renikuntla_Resume.pdf`. The original resume is git-ignored; never commit it.
-3. Fill in placeholders (search `data-placeholder`): "Why I build", hobbies, three testimonials. Remove `data-placeholder` from a card once it holds real text. "Kind words" appears automatically once one real card exists.
+3. Optional: add a "Why I build" line to About, and a "Kind words" section once you have real quotes (copy the pattern of the Selected work cards).
 4. Review text marked `data-inferred` (outlined in edit mode): design-doc context, tenets, options and lessons.
 5. Headshot: in About, replace `<div class="av">` with `<img class="av" src="assets/headshot.jpg" alt="Siddhartha Renikuntla">` (see the HTML comment).
 
@@ -29,6 +29,7 @@ Open http://127.0.0.1:8000. On localhost the page is in **edit mode** (placehold
 ## Where things live
 - Journey scenes: SVGs in each chapter of `index.html`; animations under `.sc` in `styles.css`.
 - Journey thread: `script.js` ("journey thread").
+- AI section: `<section id="ai">` in `index.html`; its tab and stepper code is at the end of `script.js`.
 - 30-second view: `<dialog id="tldr">`. Design docs: `<template id="doc-…">`, opened by `data-doc` buttons.
 - Simulator constants `STEPS`, `BAKE`, `FIX`: top of `js/simulator.js`. Terminal commands: the `C` object in `js/terminal.js`.
 
